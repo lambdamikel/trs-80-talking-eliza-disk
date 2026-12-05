@@ -1,5 +1,7 @@
 # TRS-80 Talking Eliza: the COLOSSUS easter egg, and a disk version
 
+#### Project Page: [www.michael-wessel.info/software.html](https://www.michael-wessel.info/software.html#trs-80-talking-eliza-and-the-colossus-easter-egg)
+
 *Talking Eliza* (Radio Shack 26-1908, 1979) speaks through the TRS-80 Voice Synthesizer. It hides
 two lines from the 1970 film *Colossus: The Forbin Project*. This repository confirms the easter
 egg from the disassembled tape, documents everything the program can say, and makes it loadable
