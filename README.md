@@ -5,6 +5,10 @@ two lines from the 1970 film *Colossus: The Forbin Project*. This repository con
 egg from the disassembled tape, documents everything the program can say, and makes it loadable
 from floppy, including HxC/Gotek, on a real Model I.
 
+[![Video: In the Early 1980s, Radio Shack's Talking Computer Threatened Humanity — And Nobody Noticed](images/video-thumbnail.jpg)](https://www.youtube.com/watch?v=eE6RxCQcfxI)
+
+**Video:** [In the Early 1980s, Radio Shack's Talking Computer Threatened Humanity — And Nobody Noticed](https://www.youtube.com/watch?v=eE6RxCQcfxI)
+
 ## The story
 
 Talking Eliza was written by **Robert Arnstein**, whose company Device Oriented Games licensed
@@ -114,6 +118,7 @@ trstools, or a FreHD. Set `AUTO ELIZA` if you want it to start at boot.
 | `analysis/disassembly-4600.txt` | disassembly of the program code (4600H–4996H; data follows) |
 | `analysis/trace-colossus-session.txt` | trs80gp trace of a session typing COLOSSUS (decode with `tools/vstrace.py`) |
 | `tools/` | the Python scripts used for the analysis (below) |
+| `images/` | the video thumbnail |
 
 * `cas.py`: CAS (Level I and Level II SYSTEM) to memory image
 * `eliza_dump.py`: walk the keyword table and decode every reply list to phonemes
