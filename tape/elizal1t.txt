@@ -1,0 +1,19 @@
+Talking Eliza for Level I for Model I (CAS) - Tandy (1979)
+
+DUMP INFORMATION:
+---------------
+
+Dumped by:        Ira Goldklang
+Dumped on:        February 16, 2005
+Source:           Original Cassette
+Downloaded From:  www.trs-80.com
+
+CASSETTE LABEL:
+---------------
+
+Talking Eliza
+Artificial Intelligence        LEVEL:  I
+Simulation                     RAM:   16K
+
+Mem Size          SYSTEM        /        
+(c) Tandy Corp 1979  (p) Tandy Corp 1979

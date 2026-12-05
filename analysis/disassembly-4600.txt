@@ -1,0 +1,950 @@
+4600  31 11 7B     ld sp,&7B11
+4603  97           sub a
+4604  32 FF 4B     ld (&4BFF),a
+4607  3E 03        ld a,&03
+4609  32 00 4C     ld (&4C00),a
+460C  3A B9 51     ld a,(&51B9)
+460F  3D           dec a
+4610  32 01 4C     ld (&4C01),a
+4613  21 24 4E     ld hl,&4E24
+4616  7E           ld a,(hl)
+4617  A7           and a
+4618  CA 3C 46     jp z,&463C
+461B  3C           inc a
+461C  23           inc hl
+461D  3D           dec a
+461E  C2 1C 46     jp nz,&461C
+4621  7E           ld a,(hl)
+4622  FE FF        cp &FF
+4624  23           inc hl
+4625  CA 16 46     jp z,&4616
+4628  46           ld b,(hl)
+4629  23           inc hl
+462A  CD 70 49     call &4970
+462D  0F           rrca
+462E  E6 7F        and &7F
+4630  B8           cp b
+4631  D2 2A 46     jp nc,&462A
+4634  77           ld (hl),a
+4635  23           inc hl
+4636  23           inc hl
+4637  23           inc hl
+4638  23           inc hl
+4639  C3 16 46     jp &4616
+463C  21 00 3C     ld hl,&3C00
+463F  11 00 04     ld de,&0400
+4642  36 20        ld (hl),&20
+4644  23           inc hl
+4645  1B           dec de
+4646  7B           ld a,e
+4647  B2           or d
+4648  C2 42 46     jp nz,&4642
+464B  21 12 68     ld hl,&6812
+464E  CD 4C 48     call &484C
+4651  06 0D        ld b,&0D
+4653  CD 1F 49     call &491F
+4656  06 2A        ld b,&2A
+4658  CD 1F 49     call &491F
+465B  21 65 4A     ld hl,&4A65
+465E  0E 00        ld c,&00
+4660  CD 15 49     call &4915
+4663  47           ld b,a
+4664  FE 2A        cp &2A
+4666  CA 60 46     jp z,&4660
+4669  FE 08        cp &08
+466B  CA 95 46     jp z,&4695
+466E  FE 01        cp &01
+4670  CA 51 46     jp z,&4651
+4673  CD 1F 49     call &491F
+4676  77           ld (hl),a
+4677  0C           inc c
+4678  FE 0D        cp &0D
+467A  CA AB 46     jp z,&46AB
+467D  23           inc hl
+467E  11 2D 4B     ld de,&4B2D
+4681  7C           ld a,h
+4682  BA           cp d
+4683  DA 60 46     jp c,&4660
+4686  7D           ld a,l
+4687  BB           cp e
+4688  DA 60 46     jp c,&4660
+468B  06 5D        ld b,&5D
+468D  78           ld a,b
+468E  CD 1F 49     call &491F
+4691  2B           dec hl
+4692  C3 60 46     jp &4660
+4695  2B           dec hl
+4696  3E 4A        ld a,&4A
+4698  BC           cp h
+4699  DA A2 46     jp c,&46A2
+469C  7D           ld a,l
+469D  FE 65        cp &65
+469F  DA 51 46     jp c,&4651
+46A2  3E 08        ld a,&08
+46A4  47           ld b,a
+46A5  CD 1F 49     call &491F
+46A8  C3 60 46     jp &4660
+46AB  36 00        ld (hl),&00
+46AD  79           ld a,c
+46AE  32 02 4C     ld (&4C02),a
+46B1  3A 02 4C     ld a,(&4C02)
+46B4  FE 01        cp &01
+46B6  CA 0E 48     jp z,&480E
+46B9  4F           ld c,a
+46BA  21 9B 49     ld hl,&499B
+46BD  11 65 4A     ld de,&4A65
+46C0  1A           ld a,(de)
+46C1  BE           cp (hl)
+46C2  C2 CE 46     jp nz,&46CE
+46C5  23           inc hl
+46C6  13           inc de
+46C7  0D           dec c
+46C8  C2 C0 46     jp nz,&46C0
+46CB  C3 17 48     jp &4817
+46CE  3A 02 4C     ld a,(&4C02)
+46D1  4F           ld c,a
+46D2  11 65 4A     ld de,&4A65
+46D5  21 9B 49     ld hl,&499B
+46D8  1A           ld a,(de)
+46D9  77           ld (hl),a
+46DA  23           inc hl
+46DB  13           inc de
+46DC  0D           dec c
+46DD  C2 D8 46     jp nz,&46D8
+46E0  CD E6 46     call &46E6
+46E3  C3 51 46     jp &4651
+46E6  21 2F 4B     ld hl,&4B2F
+46E9  22 F9 4B     ld (&4BF9),hl
+46EC  21 65 4A     ld hl,&4A65
+46EF  7E           ld a,(hl)
+46F0  A7           and a
+46F1  CA 70 47     jp z,&4770
+46F4  FE 20        cp &20
+46F6  CA 17 47     jp z,&4717
+46F9  FE 2E        cp &2E
+46FB  CA 17 47     jp z,&4717
+46FE  FE 2C        cp &2C
+4700  CA 17 47     jp z,&4717
+4703  FE 21        cp &21
+4705  CA 17 47     jp z,&4717
+4708  FE 3B        cp &3B
+470A  CA 17 47     jp z,&4717
+470D  FE 3A        cp &3A
+470F  CA 17 47     jp z,&4717
+4712  FE 3F        cp &3F
+4714  C2 1B 47     jp nz,&471B
+4717  23           inc hl
+4718  C3 EF 46     jp &46EF
+471B  11 03 4C     ld de,&4C03
+471E  CD AC 48     call &48AC
+4721  C2 5A 47     jp nz,&475A
+4724  EB           ex de,hl
+4725  2A F9 4B     ld hl,(&4BF9)
+4728  1A           ld a,(de)
+4729  77           ld (hl),a
+472A  23           inc hl
+472B  13           inc de
+472C  A7           and a
+472D  CA 75 47     jp z,&4775
+4730  FE 20        cp &20
+4732  CA 53 47     jp z,&4753
+4735  FE 2C        cp &2C
+4737  CA 53 47     jp z,&4753
+473A  FE 2E        cp &2E
+473C  CA 53 47     jp z,&4753
+473F  FE 21        cp &21
+4741  CA 53 47     jp z,&4753
+4744  FE 3B        cp &3B
+4746  CA 53 47     jp z,&4753
+4749  FE 3A        cp &3A
+474B  CA 53 47     jp z,&4753
+474E  FE 3F        cp &3F
+4750  C2 28 47     jp nz,&4728
+4753  22 F9 4B     ld (&4BF9),hl
+4756  EB           ex de,hl
+4757  C3 EF 46     jp &46EF
+475A  E5           push hl
+475B  2A F9 4B     ld hl,(&4BF9)
+475E  1A           ld a,(de)
+475F  4F           ld c,a
+4760  13           inc de
+4761  1A           ld a,(de)
+4762  77           ld (hl),a
+4763  23           inc hl
+4764  13           inc de
+4765  0D           dec c
+4766  C2 61 47     jp nz,&4761
+4769  22 F9 4B     ld (&4BF9),hl
+476C  D1           pop de
+476D  C3 28 47     jp &4728
+4770  2A F9 4B     ld hl,(&4BF9)
+4773  36 00        ld (hl),&00
+4775  21 2F 4B     ld hl,&4B2F
+4778  21 24 4E     ld hl,&4E24
+477B  22 FB 4B     ld (&4BFB),hl
+477E  21 2F 4B     ld hl,&4B2F
+4781  7E           ld a,(hl)
+4782  A7           and a
+4783  CA E4 47     jp z,&47E4
+4786  FE 20        cp &20
+4788  CA A9 47     jp z,&47A9
+478B  FE 2E        cp &2E
+478D  CA A9 47     jp z,&47A9
+4790  FE 2C        cp &2C
+4792  CA A9 47     jp z,&47A9
+4795  FE 3F        cp &3F
+4797  CA A9 47     jp z,&47A9
+479A  FE 21        cp &21
+479C  CA A9 47     jp z,&47A9
+479F  FE 3B        cp &3B
+47A1  CA A9 47     jp z,&47A9
+47A4  FE 3A        cp &3A
+47A6  C2 AD 47     jp nz,&47AD
+47A9  23           inc hl
+47AA  C3 81 47     jp &4781
+47AD  EB           ex de,hl
+47AE  2A FB 4B     ld hl,(&4BFB)
+47B1  EB           ex de,hl
+47B2  CD AC 48     call &48AC
+47B5  C2 26 48     jp nz,&4826
+47B8  7E           ld a,(hl)
+47B9  A7           and a
+47BA  CA E4 47     jp z,&47E4
+47BD  FE 20        cp &20
+47BF  CA 81 47     jp z,&4781
+47C2  FE 2C        cp &2C
+47C4  CA 81 47     jp z,&4781
+47C7  FE 2E        cp &2E
+47C9  CA 81 47     jp z,&4781
+47CC  FE 3F        cp &3F
+47CE  CA 81 47     jp z,&4781
+47D1  FE 21        cp &21
+47D3  CA 81 47     jp z,&4781
+47D6  FE 3B        cp &3B
+47D8  CA 81 47     jp z,&4781
+47DB  FE 3A        cp &3A
+47DD  CA 81 47     jp z,&4781
+47E0  23           inc hl
+47E1  C3 B8 47     jp &47B8
+47E4  2A FB 4B     ld hl,(&4BFB)
+47E7  7E           ld a,(hl)
+47E8  3C           inc a
+47E9  85           add a,l
+47EA  6F           ld l,a
+47EB  7C           ld a,h
+47EC  CE 00        adc a,&00
+47EE  67           ld h,a
+47EF  7E           ld a,(hl)
+47F0  3C           inc a
+47F1  85           add a,l
+47F2  6F           ld l,a
+47F3  7C           ld a,h
+47F4  CE 00        adc a,&00
+47F6  67           ld h,a
+47F7  23           inc hl
+47F8  22 FB 4B     ld (&4BFB),hl
+47FB  7E           ld a,(hl)
+47FC  A7           and a
+47FD  C2 7E 47     jp nz,&477E
+4800  3A 01 4C     ld a,(&4C01)
+4803  A7           and a
+4804  CA 20 48     jp z,&4820
+4807  3D           dec a
+4808  32 01 4C     ld (&4C01),a
+480B  C3 23 48     jp &4823
+480E  11 C4 51     ld de,&51C4
+4811  CD 26 48     call &4826
+4814  C3 51 46     jp &4651
+4817  11 BE 51     ld de,&51BE
+481A  CD 26 48     call &4826
+481D  C3 51 46     jp &4651
+4820  3A FF 4B     ld a,(&4BFF)
+4823  11 B8 51     ld de,&51B8
+4826  22 FD 4B     ld (&4BFD),hl
+4829  EB           ex de,hl
+482A  23           inc hl
+482B  46           ld b,(hl)
+482C  23           inc hl
+482D  7E           ld a,(hl)
+482E  3C           inc a
+482F  77           ld (hl),a
+4830  B8           cp b
+4831  DA 37 48     jp c,&4837
+4834  97           sub a
+4835  3C           inc a
+4836  77           ld (hl),a
+4837  23           inc hl
+4838  5E           ld e,(hl)
+4839  23           inc hl
+483A  66           ld h,(hl)
+483B  6B           ld l,e
+483C  47           ld b,a
+483D  05           dec b
+483E  CA 4C 48     jp z,&484C
+4841  7E           ld a,(hl)
+4842  3C           inc a
+4843  85           add a,l
+4844  6F           ld l,a
+4845  7C           ld a,h
+4846  CE 00        adc a,&00
+4848  67           ld h,a
+4849  C3 3D 48     jp &483D
+484C  3E 3F        ld a,&3F
+484E  CD 73 48     call &4873
+4851  3E 20        ld a,&20
+4853  CD 73 48     call &4873
+4856  46           ld b,(hl)
+4857  23           inc hl
+4858  7E           ld a,(hl)
+4859  CD 73 48     call &4873
+485C  23           inc hl
+485D  05           dec b
+485E  C2 58 48     jp nz,&4858
+4861  3E 20        ld a,&20
+4863  CD 73 48     call &4873
+4866  3E 3F        ld a,&3F
+4868  CD 73 48     call &4873
+486B  3E 20        ld a,&20
+486D  CD 73 48     call &4873
+4870  C9           ret
+4871  3E 20        ld a,&20
+4873  C5           push bc
+4874  47           ld b,a
+4875  32 FF 3F     ld (&3FFF),a
+4878  06 1E        ld b,&1E
+487A  0E 00        ld c,&00
+487C  0D           dec c
+487D  C2 7C 48     jp nz,&487C
+4880  05           dec b
+4881  C2 7C 48     jp nz,&487C
+4884  C1           pop bc
+4885  C9           ret
+4886  CD 71 48     call &4871
+4889  CD 71 48     call &4871
+488C  3E 20        ld a,&20
+488E  CD 73 48     call &4873
+4891  3E 3F        ld a,&3F
+4893  CD 73 48     call &4873
+4896  3E 20        ld a,&20
+4898  CD 73 48     call &4873
+489B  06 14        ld b,&14
+489D  0D           dec c
+489E  C2 9D 48     jp nz,&489D
+48A1  15           dec d
+48A2  C2 9D 48     jp nz,&489D
+48A5  05           dec b
+48A6  C2 9D 48     jp nz,&489D
+48A9  C3 00 46     jp &4600
+48AC  E5           push hl
+48AD  1A           ld a,(de)
+48AE  A7           and a
+48AF  CA 11 49     jp z,&4911
+48B2  4F           ld c,a
+48B3  13           inc de
+48B4  1A           ld a,(de)
+48B5  BE           cp (hl)
+48B6  C2 FC 48     jp nz,&48FC
+48B9  23           inc hl
+48BA  13           inc de
+48BB  0D           dec c
+48BC  C2 B4 48     jp nz,&48B4
+48BF  7E           ld a,(hl)
+48C0  A7           and a
+48C1  CA E7 48     jp z,&48E7
+48C4  FE 20        cp &20
+48C6  CA E7 48     jp z,&48E7
+48C9  FE 2C        cp &2C
+48CB  CA E7 48     jp z,&48E7
+48CE  FE 2E        cp &2E
+48D0  CA E7 48     jp z,&48E7
+48D3  FE 21        cp &21
+48D5  CA E7 48     jp z,&48E7
+48D8  FE 3F        cp &3F
+48DA  CA E7 48     jp z,&48E7
+48DD  FE 3B        cp &3B
+48DF  CA E7 48     jp z,&48E7
+48E2  FE 3A        cp &3A
+48E4  C2 01 49     jp nz,&4901
+48E7  1A           ld a,(de)
+48E8  FE FF        cp &FF
+48EA  C2 F8 48     jp nz,&48F8
+48ED  13           inc de
+48EE  1A           ld a,(de)
+48EF  13           inc de
+48F0  3D           dec a
+48F1  C2 EF 48     jp nz,&48EF
+48F4  13           inc de
+48F5  C3 E7 48     jp &48E7
+48F8  F6 01        or &01
+48FA  C1           pop bc
+48FB  C9           ret
+48FC  13           inc de
+48FD  0D           dec c
+48FE  C2 FC 48     jp nz,&48FC
+4901  1A           ld a,(de)
+4902  FE FF        cp &FF
+4904  CA 0C 49     jp z,&490C
+4907  13           inc de
+4908  3D           dec a
+4909  C2 07 49     jp nz,&4907
+490C  13           inc de
+490D  E1           pop hl
+490E  C3 AC 48     jp &48AC
+4911  44           ld b,h
+4912  4D           ld c,l
+4913  E1           pop hl
+4914  C9           ret
+4915  D5           push de
+4916  CD 2B 00     call &002B
+4919  A7           and a
+491A  CA 16 49     jp z,&4916
+491D  D1           pop de
+491E  C9           ret
+491F  E5           push hl
+4920  D5           push de
+4921  78           ld a,b
+4922  2A 6E 49     ld hl,(&496E)
+4925  36 20        ld (hl),&20
+4927  FE 08        cp &08
+4929  CA 42 49     jp z,&4942
+492C  FE 0D        cp &0D
+492E  CA 48 49     jp z,&4948
+4931  77           ld (hl),a
+4932  23           inc hl
+4933  36 8F        ld (hl),&8F
+4935  22 6E 49     ld (&496E),hl
+4938  7D           ld a,l
+4939  FE BF        cp &BF
+493B  CA 48 49     jp z,&4948
+493E  D1           pop de
+493F  E1           pop hl
+4940  78           ld a,b
+4941  C9           ret
+4942  36 20        ld (hl),&20
+4944  2B           dec hl
+4945  C3 33 49     jp &4933
+4948  21 40 3C     ld hl,&3C40
+494B  11 00 3C     ld de,&3C00
+494E  7E           ld a,(hl)
+494F  12           ld (de),a
+4950  13           inc de
+4951  23           inc hl
+4952  7C           ld a,h
+4953  FE 3F        cp &3F
+4955  C2 4E 49     jp nz,&494E
+4958  7D           ld a,l
+4959  FE BF        cp &BF
+495B  C2 4E 49     jp nz,&494E
+495E  21 BF 3F     ld hl,&3FBF
+4961  3E 40        ld a,&40
+4963  36 20        ld (hl),&20
+4965  2B           dec hl
+4966  3D           dec a
+4967  C2 63 49     jp nz,&4963
+496A  23           inc hl
+496B  C3 33 49     jp &4933
+496E  80           add a,b
+496F  3F           ccf
+4970  C5           push bc
+4971  E5           push hl
+4972  2A 96 49     ld hl,(&4996)
+4975  06 17        ld b,&17
+4977  7D           ld a,l
+4978  E6 06        and &06
+497A  37           scf
+497B  EA 7F 49     jp pe,&497F
+497E  3F           ccf
+497F  7C           ld a,h
+4980  1F           rra
+4981  67           ld h,a
+4982  7D           ld a,l
+4983  1F           rra
+4984  E6 FE        and &FE
+4986  6F           ld l,a
+4987  05           dec b
+4988  C2 78 49     jp nz,&4978
+498B  22 96 49     ld (&4996),hl
+498E  7C           ld a,h
+498F  E1           pop hl
+4990  C1           pop bc
+4991  C9           ret
+4992  2B           dec hl
+4993  00           nop
+4994  3B           dec sp
+4995  87           add a,a
+4996  B6           or (hl)
+4997  04           inc b
+4998  AF           xor a
+4999  AD           xor l
+499A  00           nop
+499B  A0           and b
+499C  FA A4 FB     jp m,&FBA4
+499F  65           ld h,l
+49A0  BA           cp d
+49A1  88           adc a,b
+49A2  A3           and e
+49A3  AE           xor (hl)
+49A4  A8           xor b
+49A5  04           inc b
+49A6  62           ld h,d
+49A7  00           nop
+49A8  A6           and (hl)
+49A9  05           dec b
+49AA  AD           xor l
+49AB  C0           ret nz
+49AC  FF           rst &38
+49AD  A6           and (hl)
+49AE  FB           ei
+49AF  E1           pop hl
+49B0  EE BE        xor &BE
+49B2  AA           xor d
+49B3  82           add a,d
+49B4  BB           cp e
+49B5  15           dec d
+49B6  B9           cp c
+49B7  A8           xor b
+49B8  BE           cp (hl)
+49B9  15           dec d
+49BA  6A           ld l,d
+49BB  A5           and l
+49BC  BE           cp (hl)
+49BD  BF           cp a
+49BE  EB           ex de,hl
+49BF  AC           xor h
+49C0  28 E0        jr z,&49A2
+49C2  80           add a,b
+49C3  B2           or d
+49C4  08           ex af,af'
+49C5  3A 40 A0     ld a,(&A040)
+49C8  10 B8        djnz &4982
+49CA  00           nop
+49CB  28 0A        jr z,&49D7
+49CD  20 20        jr nz,&49EF
+49CF  E4 04 A2     call po,&A204
+49D2  00           nop
+49D3  AB           xor e
+49D4  00           nop
+49D5  E0           ret po
+49D6  04           inc b
+49D7  AA           xor d
+49D8  00           nop
+49D9  39           add hl,sp
+49DA  00           nop
+49DB  E8           ret pe
+49DC  A0           and b
+49DD  F2 04 E8     jp p,&E804
+49E0  01 E8 00     ld bc,&00E8
+49E3  BE           cp (hl)
+49E4  00           nop
+49E5  BA           cp d
+49E6  20 B2        jr nz,&499A
+49E8  2C           inc l
+49E9  AE           xor (hl)
+49EA  A0           and b
+49EB  AA           xor d
+49EC  04           inc b
+49ED  BA           cp d
+49EE  04           inc b
+49EF  A9           xor c
+49F0  0C           inc c
+49F1  7A           ld a,d
+49F2  84           add a,h
+49F3  A0           and b
+49F4  08           ex af,af'
+49F5  BC           cp h
+49F6  80           add a,b
+49F7  B8           cp b
+49F8  A0           and b
+49F9  B0           or b
+49FA  10 A0        djnz &499C
+49FC  88           adc a,b
+49FD  BA           cp d
+49FE  A4           and h
+49FF  2E A6        ld l,&A6
+4A01  84           add a,h
+4A02  AE           xor (hl)
+4A03  80           add a,b
+4A04  AE           xor (hl)
+4A05  88           adc a,b
+4A06  EA 8D AF     jp pe,&AF8D
+4A09  6D           ld l,l
+4A0A  EE 86        xor &86
+4A0C  FE E8        cp &E8
+4A0E  EB           ex de,hl
+4A0F  A0           and b
+4A10  AE           xor (hl)
+4A11  26 2E        ld h,&2E
+4A13  A1           and c
+4A14  21 60 E8     ld hl,&E860
+4A17  04           inc b
+4A18  A9           xor c
+4A19  6E           ld l,(hl)
+4A1A  EA 84 BA     jp pe,&BA84
+4A1D  A0           and b
+4A1E  B9           cp c
+4A1F  A8           xor b
+4A20  BE           cp (hl)
+4A21  05           dec b
+4A22  A2           and d
+4A23  80           add a,b
+4A24  AF           xor a
+4A25  8F           adc a,a
+4A26  EF           rst &28
+4A27  8D           adc a,l
+4A28  BE           cp (hl)
+4A29  A0           and b
+4A2A  A3           and e
+4A2B  07           rlca
+4A2C  EA 0A A3     jp pe,&A30A
+4A2F  84           add a,h
+4A30  FA 20 B3     jp m,&B320
+4A33  2C           inc l
+4A34  E6 01        and &01
+4A36  EE A9        xor &A9
+4A38  FA AE EB     jp m,&EBAE
+4A3B  2C           inc l
+4A3C  AE           xor (hl)
+4A3D  00           nop
+4A3E  BB           cp e
+4A3F  88           adc a,b
+4A40  80           add a,b
+4A41  E2 20 60     jp po,&6020
+4A44  20 28        jr nz,&4A6E
+4A46  20 A0        jr nz,&49E8
+4A48  00           nop
+4A49  A8           xor b
+4A4A  20 28        jr nz,&4A74
+4A4C  B0           or b
+4A4D  22 08 AA     ld (&AA08),hl
+4A50  84           add a,h
+4A51  28 A0        jr z,&49F3
+4A53  22 28 20     ld (&2028),hl
+4A56  A0           and b
+4A57  38 00        jr c,&4A59
+4A59  AA           xor d
+4A5A  00           nop
+4A5B  C0           ret nz
+4A5C  08           ex af,af'
+4A5D  2A 24 A8     ld hl,(&A824)
+4A60  20 A0        jr nz,&4A02
+4A62  28 B0        jr z,&4A14
+4A64  00           nop
+4A65  FA 2C A9     jp m,&A92C
+4A68  80           add a,b
+4A69  AE           xor (hl)
+4A6A  84           add a,h
+4A6B  0B           dec bc
+4A6C  84           add a,h
+4A6D  AA           xor d
+4A6E  04           inc b
+4A6F  22 80 FF     ld (&FF80),hl
+4A72  8C           adc a,h
+4A73  EC 04 60     call pe,&6004
+4A76  28 EA        jr z,&4A62
+4A78  0D           dec c
+4A79  98           sbc a,b
+4A7A  2D           dec l
+4A7B  A8           xor b
+4A7C  AC           xor h
+4A7D  A9           xor c
+4A7E  AC           xor h
+4A7F  68           ld l,b
+4A80  AF           xor a
+4A81  24           inc h
+4A82  6E           ld l,(hl)
+4A83  A2           and d
+4A84  AF           xor a
+4A85  36 A2        ld (hl),&A2
+4A87  0C           inc c
+4A88  AB           xor e
+4A89  8C           adc a,h
+4A8A  F2 A5 EB     jp p,&EBA5
+4A8D  84           add a,h
+4A8E  AB           xor e
+4A8F  A4           and h
+4A90  AB           xor e
+4A91  8E           adc a,(hl)
+4A92  AB           xor e
+4A93  0D           dec c
+4A94  AB           xor e
+4A95  84           add a,h
+4A96  AE           xor (hl)
+4A97  16 BE        ld d,&BE
+4A99  88           adc a,b
+4A9A  BC           cp h
+4A9B  84           add a,h
+4A9C  BB           cp e
+4A9D  0C           inc c
+4A9E  BC           cp h
+4A9F  AE           xor (hl)
+4AA0  AA           xor d
+4AA1  A1           and c
+4AA2  AE           xor (hl)
+4AA3  80           add a,b
+4AA4  EF           rst &28
+4AA5  A0           and b
+4AA6  A9           xor c
+4AA7  21 BB A5     ld hl,&A5BB
+4AAA  BF           cp a
+4AAB  0E AE        ld c,&AE
+4AAD  84           add a,h
+4AAE  61           ld h,c
+4AAF  87           add a,a
+4AB0  E6 B0        and &B0
+4AB2  EB           ex de,hl
+4AB3  94           sub h
+4AB4  BA           cp d
+4AB5  80           add a,b
+4AB6  A2           and d
+4AB7  96           sub (hl)
+4AB8  AF           xor a
+4AB9  04           inc b
+4ABA  EE AE        xor &AE
+4ABC  EB           ex de,hl
+4ABD  C4 B1 84     call nz,&84B1
+4AC0  2C           inc l
+4AC1  A2           and d
+4AC2  28 AC        jr z,&4A70
+4AC4  84           add a,h
+4AC5  3C           inc a
+4AC6  A4           and h
+4AC7  E8           ret pe
+4AC8  26 A2        ld h,&A2
+4ACA  0C           inc c
+4ACB  AA           xor d
+4ACC  A4           and h
+4ACD  B8           cp b
+4ACE  8C           adc a,h
+4ACF  E9           jp (hl)
+4AD0  A8           xor b
+4AD1  B3           or e
+4AD2  0C           inc c
+4AD3  BA           cp d
+4AD4  21 2A 88     ld hl,&882A
+4AD7  BA           cp d
+4AD8  A0           and b
+4AD9  B2           or d
+4ADA  24           inc h
+4ADB  A1           and c
+4ADC  00           nop
+4ADD  EE 0C        xor &0C
+4ADF  AA           xor d
+4AE0  2A 2A 04     ld hl,(&042A)
+4AE3  AA           xor d
+4AE4  84           add a,h
+4AE5  A8           xor b
+4AE6  8C           adc a,h
+4AE7  FC 00 A0     call m,&A000
+4AEA  8C           adc a,h
+4AEB  E1           pop hl
+4AEC  A6           and (hl)
+4AED  EA 2E EE     jp pe,&EE2E
+4AF0  A0           and b
+4AF1  AA           xor d
+4AF2  86           add a,(hl)
+4AF3  AE           xor (hl)
+4AF4  08           ex af,af'
+4AF5  B9           cp c
+4AF6  04           inc b
+4AF7  AE           xor (hl)
+4AF8  A0           and b
+4AF9  A6           and (hl)
+4AFA  0F           rrca
+4AFB  FA 94 A8     jp m,&A894
+4AFE  03           inc bc
+4AFF  2E BC        ld l,&BC
+4B01  84           add a,h
+4B02  A2           and d
+4B03  2C           inc l
+4B04  EB           ex de,hl
+4B05  0C           inc c
+4B06  BB           cp e
+4B07  21 BC E6     ld hl,&E6BC
+4B0A  AB           xor e
+4B0B  88           adc a,b
+4B0C  EC 24 EA     call pe,&EA24
+4B0F  E4 AA 0D     call po,&0DAA
+4B12  A6           and (hl)
+4B13  AD           xor l
+4B14  22 8B EE     ld (&EE8B),hl
+4B17  86           add a,(hl)
+4B18  BD           cp l
+4B19  A4           and h
+4B1A  F7           rst &30
+4B1B  A7           and a
+4B1C  AA           xor d
+4B1D  A4           and h
+4B1E  AE           xor (hl)
+4B1F  AA           xor d
+4B20  E3           ex (sp),hl
+4B21  A4           and h
+4B22  AF           xor a
+4B23  A5           and l
+4B24  AE           xor (hl)
+4B25  96           sub (hl)
+4B26  EE AD        xor &AD
+4B28  EF           rst &28
+4B29  5C           ld e,h
+4B2A  EB           ex de,hl
+4B2B  A5           and l
+4B2C  7B           ld a,e
+4B2D  00           nop
+4B2E  00           nop
+4B2F  A0           and b
+4B30  EC A5 EA     call pe,&EAA5
+4B33  9E           sbc a,(hl)
+4B34  EF           rst &28
+4B35  AD           xor l
+4B36  E7           rst &20
+4B37  EA EF 82     jp pe,&82EF
+4B3A  F2 84 6B     jp p,&6B84
+4B3D  AD           xor l
+4B3E  BF           cp a
+4B3F  C4 A0 E0     call nz,&E0A0
+4B42  28 22        jr z,&4B66
+4B44  B0           or b
+4B45  28 80        jr z,&4AC7
+4B47  8A           adc a,d
+4B48  00           nop
+4B49  BA           cp d
+4B4A  00           nop
+4B4B  28 00        jr z,&4B4D
+4B4D  AA           xor d
+4B4E  2C           inc l
+4B4F  A0           and b
+4B50  20 6A        jr nz,&4BBC
+4B52  94           sub h
+4B53  A8           xor b
+4B54  8C           adc a,h
+4B55  28 A0        jr z,&4AF7
+4B57  BA           cp d
+4B58  88           adc a,b
+4B59  BA           cp d
+4B5A  80           add a,b
+4B5B  AF           xor a
+4B5C  A0           and b
+4B5D  A4           and h
+4B5E  05           dec b
+4B5F  A8           xor b
+4B60  84           add a,h
+4B61  BA           cp d
+4B62  A4           and h
+4B63  AD           xor l
+4B64  00           nop
+4B65  A8           xor b
+4B66  50           ld d,b
+4B67  AA           xor d
+4B68  E4 A2 A5     call po,&A5A2
+4B6B  A2           and d
+4B6C  01 BA 24     ld bc,&24BA
+4B6F  26 24        ld h,&24
+4B71  E8           ret pe
+4B72  00           nop
+4B73  B8           cp b
+4B74  00           nop
+4B75  A8           xor b
+4B76  24           inc h
+4B77  E4 4C A8     call po,&A84C
+4B7A  8C           adc a,h
+4B7B  A1           and c
+4B7C  20 E8        jr nz,&4B66
+4B7E  A0           and b
+4B7F  2C           inc l
+4B80  ED A6        db &ED,&A6
+4B82  FA A1 F1     jp m,&F1A1
+4B85  04           inc b
+4B86  AA           xor d
+4B87  28 AE        jr z,&4B37
+4B89  AD           xor l
+4B8A  BF           cp a
+4B8B  A4           and h
+4B8C  A7           and a
+4B8D  AC           xor h
+4B8E  AE           xor (hl)
+4B8F  EC E6 A4     call pe,&A4E6
+4B92  E1           pop hl
+4B93  84           add a,h
+4B94  AA           xor d
+4B95  90           sub b
+4B96  F7           rst &30
+4B97  AE           xor (hl)
+4B98  EC 28 EE     call pe,&EE28
+4B9B  24           inc h
+4B9C  AA           xor d
+4B9D  A2           and d
+4B9E  B0           or b
+4B9F  C4 EA 82     call nz,&82EA
+4BA2  EF           rst &28
+4BA3  B5           or l
+4BA4  AB           xor e
+4BA5  80           add a,b
+4BA6  6E           ld l,(hl)
+4BA7  80           add a,b
+4BA8  F6 83        or &83
+4BAA  B2           or d
+4BAB  A1           and c
+4BAC  AA           xor d
+4BAD  A4           and h
+4BAE  A9           xor c
+4BAF  A4           and h
+4BB0  AB           xor e
+4BB1  59           ld e,c
+4BB2  A2           and d
+4BB3  88           adc a,b
+4BB4  A3           and e
+4BB5  0D           dec c
+4BB6  FB           ei
+4BB7  08           ex af,af'
+4BB8  FB           ei
+4BB9  8E           adc a,(hl)
+4BBA  EF           rst &28
+4BBB  A5           and l
+4BBC  AA           xor d
+4BBD  A5           and l
+4BBE  FA AF 24     jp m,&24AF
+4BC1  EA A0 B2     jp pe,&B2A0
+4BC4  84           add a,h
+4BC5  28 04        jr z,&4BCB
+4BC7  28 00        jr z,&4BC9
+4BC9  2A 20 A2     ld hl,(&A220)
+4BCC  20 29        jr nz,&4BF7
+4BCE  00           nop
+4BCF  30 04        jr nc,&4BD5
+4BD1  AE           xor (hl)
+4BD2  00           nop
+4BD3  AA           xor d
+4BD4  90           sub b
+4BD5  B0           or b
+4BD6  23           inc hl
+4BD7  A0           and b
+4BD8  00           nop
+4BD9  30 84        jr nc,&4B5F
+4BDB  B9           cp c
+4BDC  A4           and h
+4BDD  A1           and c
+4BDE  80           add a,b
+4BDF  E2 80 A8     jp po,&A880
+4BE2  00           nop
+4BE3  EA 80 E8     jp pe,&E880
+4BE6  90           sub b
+4BE7  E8           ret pe
+4BE8  04           inc b
+4BE9  A2           and d
+4BEA  04           inc b
+4BEB  AA           xor d
+4BEC  00           nop
+4BED  68           ld l,b
+4BEE  00           nop
+4BEF  A8           xor b
+4BF0  00           nop
+4BF1  4A           ld c,d
+4BF2  81           add a,c
+4BF3  2A 08 A8     ld hl,(&A808)
+4BF6  04           inc b
+4BF7  F2 00 00     jp p,&0000
+4BFA  00           nop
+4BFB  00           nop
+4BFC  00           nop
+4BFD  00           nop
+4BFE  00           nop
+4BFF  00           nop
